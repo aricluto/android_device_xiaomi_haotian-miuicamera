@@ -14,6 +14,11 @@ $(call soong_config_set_bool,camera,override_format_from_reserved,true)
 PRODUCT_PACKAGES += \
     vendor.xiaomi.hardware.misys-service
 
+# MiuiCamera audio shared library (declared by the patched APK's uses-library)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilts/miuicamera-audio.jar:$(TARGET_COPY_OUT_SYSTEM_EXT)/framework/miuicamera-audio.jar \
+    $(LOCAL_PATH)/prebuilts/miuicamera-audio.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/miuicamera-audio.xml
+
 # Public libraries
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/public.libraries-xiaomi.txt:$(TARGET_COPY_OUT_SYSTEM)/etc/public.libraries-xiaomi.txt

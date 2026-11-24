@@ -28,8 +28,11 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libgui_shim_miuicamera.so'),
     'system/lib64/libmicampostproc_client.so': blob_fixup()
         .remove_needed('libhidltransport.so'),
-    'system/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup()
-        .apktool_patch('patches'),
+    # NOTE(2026-11-23): apktool patches target OS4.0.0.17 smali paths; our dump is
+    # OS4.0.4.0, so patch 0001 no longer applies (smali_classes3/Te/d.smali is gone).
+    # Kept disabled until a matching APK is available or the patches are rebased.
+    # 'system/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup()
+    #     .apktool_patch('patches'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
