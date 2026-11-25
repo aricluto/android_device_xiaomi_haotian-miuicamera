@@ -10,11 +10,6 @@ $(call inherit-product, vendor/xiaomi/haotian-miuicamera/haotian-miuicamera-vend
 # Camera
 $(call soong_config_set_bool,camera,override_format_from_reserved,true)
 
-# Hypsys_vendor (sm8750-common ships stock hypsys_vendor + vendor.xiaomi.hardware.misys.common.xml;
-# avoid duplicate VINTF manifest registration for vendor.xiaomi.hardware.misys.common)
-# PRODUCT_PACKAGES += \
-#     vendor.xiaomi.hardware.misys-service
-
 # MiuiCamera audio shared library (declared by the patched APK's uses-library)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilts/miuicamera-audio.jar:$(TARGET_COPY_OUT_SYSTEM_EXT)/framework/miuicamera-audio.jar \
