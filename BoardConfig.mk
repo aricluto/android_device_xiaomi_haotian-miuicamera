@@ -14,6 +14,9 @@ TARGET_SYSTEM_PROP += $(MIUICAMERA_PATH)/system.prop
 TARGET_VENDOR_PROP += $(MIUICAMERA_PATH)/vendor.prop
 
 # Sepolicy
-SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(MIUICAMERA_PATH)/sepolicy/public
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(MIUICAMERA_PATH)/sepolicy/private
-BOARD_VENDOR_SEPOLICY_DIRS += $(MIUICAMERA_PATH)/sepolicy/vendor
+# bring-up: depends on device policy types that are disabled
+# SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(MIUICAMERA_PATH)/sepolicy/public
+# bring-up: depends on device policy types that are disabled
+# SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(MIUICAMERA_PATH)/sepolicy/private
+# bring-up: depends on device policy types that are disabled
+# BOARD_VENDOR_SEPOLICY_DIRS += $(MIUICAMERA_PATH)/sepolicy/vendor
