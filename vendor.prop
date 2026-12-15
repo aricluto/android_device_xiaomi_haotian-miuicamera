@@ -1,4 +1,4 @@
 # Camera
 ro.hardware.camera=xiaomi
 
-# persist.sys.miui.camera.* already set by device/xiaomi/haotian/{vendor,odm}.prop
+# persist.sys.miui.camera.* already set by device/xiaomi/sm8750-common/configs/properties/odm.prop
