@@ -15,6 +15,19 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilts/miuicamera-audio.jar:$(TARGET_COPY_OUT_SYSTEM_EXT)/framework/miuicamera-audio.jar \
     $(LOCAL_PATH)/prebuilts/miuicamera-audio.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/miuicamera-audio.xml
 
+# Xiaomi's OZO recording controller reads these from mi_ext on stock.
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.audio.audiozoom=true \
+    ro.audio.ozo.channelmask.in=true \
+    ro.ozo.uuid.parm=CC3BBB96-CE6D-415D-9FE4-9C3A987175F2
+
+# Xiaomi Camera directly references android.media.AudioParaManger.
+PRODUCT_PACKAGES += \
+    haotian-ozo-camera-compat
+
+PRODUCT_BOOT_JARS += \
+    haotian-ozo-camera-compat
+
 # Public libraries
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/public.libraries-xiaomi.txt:$(TARGET_COPY_OUT_SYSTEM)/etc/public.libraries-xiaomi.txt
